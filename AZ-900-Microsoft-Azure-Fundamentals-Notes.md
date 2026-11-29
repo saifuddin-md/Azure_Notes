@@ -832,11 +832,20 @@ It allows you to control:
 
 ### B. Azure Files
 
-Azure Files provides fully managed file shares in the cloud.
+Azure Files is a fully managed file-sharing service in Microsoft Azure that allows you to create shared folders in the cloud.
 
-**Supported Protocols:**
-- SMB
-- NFS (for supported configurations)
+You can access these shared folders from multiple machines using standard file-sharing protocols such as:
+- `SMB (Server Message Block)` – commonly used for Windows.
+- `NFS (Network File System)` – commonly used for Linux.
+-  Azure Files supports both SMB and NFS.
+**AWS Equivalent:** Amazon EFS (for shared file storage), although their protocols and capabilities differ.
+
+**Example:**
+Suppose you have three Azure Virtual Machines:
+- VM1 (Windows)
+- VM2 (Windows)
+- VM3 (Linux)
+You can create one Azure File Share and mount it on supported machines so they can access shared files.
 
 **Use Cases:**
 - Shared files between multiple virtual machines.
