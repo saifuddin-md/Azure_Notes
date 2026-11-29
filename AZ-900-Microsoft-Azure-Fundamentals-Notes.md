@@ -802,6 +802,16 @@ You can access and manage blobs using:
 - Private Endpoint allows private connectivity to storage services.
 - Azure Storage encrypts data at rest.
 
+**SAS** is a security mechanism that provides temporary and limited access to Azure Storage resources without sharing the storage account key.
+
+It allows you to control:
+
+- `Permissions`: What users can do (Read, Write, Delete, List).
+- `Expiry time`: How long access is allowed.
+- `Resource`: Which blob, container, or storage service can be accessed.
+- `IP restrictions`: Optionally restrict access to specific IP addresses.
+- `Protocol`: Restrict access to HTTPS.
+
 ---
 
 ### * Blob Storage vs Azure Files
