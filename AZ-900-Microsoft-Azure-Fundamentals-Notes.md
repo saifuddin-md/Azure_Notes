@@ -782,6 +782,8 @@ You can access and manage blobs using:
 - REST API
 - SDKs (Python, .NET, Java, etc.)
 
+**Note:** `Azure Storage Explorer` is a free, standalone desktop application from Microsoft that allows you to manage Azure Storage resources through a GUI.
+
 ---
 
 ### * Security in Blob Storage
