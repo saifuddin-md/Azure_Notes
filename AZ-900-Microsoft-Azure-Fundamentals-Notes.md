@@ -777,13 +777,16 @@ You can access and manage blobs using:
 
 - Azure Portal
 - Azure Storage Explorer
+- AzCopy	
 - Azure CLI
 - PowerShell
 - REST API
 - SDKs (Python, .NET, Java, etc.)
 
-**Note:** `Azure Storage Explorer` is a free, standalone desktop application from Microsoft that allows you to manage Azure Storage resources through a GUI.
-
+**Note:** 
+- `Azure Storage Explorer` is a free, standalone desktop application from Microsoft that allows you to manage Azure Storage resources through a GUI.
+- `AzCopy` is a command-line utility provided by Microsoft for transferring data to and from Azure Storage. It is mainly used to upload, download, and copy data (large amounts of data) between storage accounts and containers.
+         
 ---
 
 ### * Security in Blob Storage
