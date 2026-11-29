@@ -891,15 +891,35 @@ Azure Table Storage is a NoSQL key-value storage service used to store structure
 
 ### E. Azure Managed Disks
 
-Managed Disks provide block-level storage for Azure Virtual Machines.
+Azure provides `Managed Disks` for Azure Virtual Machines. These disks act like physical hard drives attached to a server, but they are hosted and managed by Azure. Azure `Managed Disks` are block-level storage volumes that you can attach to Azure Virtual Machines.
+
+There are two important concepts to understand:
+**1. Managed Disk:** Storage attached to an Azure VM, generally used by one VM at a time, (**AWS Equivalent:** Amazon EBS).
+**2. Shared Disk:** A managed disk that can be attached to multiple VMs simultaneously, (**AWS Equivalent:** Amazon EBS Multi-Attach).
+
+
+### Types of Managed Disks
+
+| Disk Type | Technology | Use Case |
+|---|---|---|
+| Ultra Disk | SSD | Extremely high-performance workloads |
+| Premium SSD v2 | SSD | High-performance workloads |
+| Premium SSD | SSD | Production workloads |
+| Standard SSD | SSD | General-purpose workloads |
+| Standard HDD | HDD | Low-cost, less demanding workloads |
+
+**AZ-104 Point:** Disk selection depends on performance requirements, cost and workload.
+Remember:
+- SSD = Faster performance.
+- HDD = Lower cost.
+- Ultra Disk = Extremely high performance.
+- Standard HDD = Budget-friendly storage.
 
 **Important Points:**
 - Used as OS disks and data disks.
 - Azure manages the underlying storage infrastructure.
 - Supports different performance tiers.
 - Can create snapshots and disk backups.
-
-**AWS Equivalent:** Amazon EBS.
 
 ## 3.3 Azure Blob Storage Access Tiers
 
