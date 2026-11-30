@@ -786,6 +786,27 @@ You can access and manage blobs using:
 **Note:** 
 - `Azure Storage Explorer` is a free, standalone desktop application from Microsoft that allows you to manage Azure Storage resources through a GUI.
 - `AzCopy` is a command-line utility provided by Microsoft for transferring data to and from Azure Storage. It is mainly used to upload, download, and copy data (large amounts of data) between storage accounts and containers.
+
+### * Allow Blob Anonymous Access
+
+**A. Storage Account Level**
+- Allow Blob Anonymous Access: Enabled / Disabled.
+- Controls whether containers can allow public anonymous access.
+
+**B. Container Level**
+
+When anonymous access is enabled at the storage account level, configure the container's public access level:
+
+| Access Level | Description |
+|---|---|
+| Private | No anonymous access |
+| Blob | Anyone can read individual blobs if they know the URL |
+| Container | Anyone can list and read blobs in the container |
+
+**Important:**
+- Account level = Allows or blocks anonymous access.
+- Container level = Defines the public access level.
+- Best practice = Disable anonymous access unless required.
          
 ---
 
