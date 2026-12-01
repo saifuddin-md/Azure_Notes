@@ -1069,11 +1069,9 @@ Synchronizes on-premises Windows Server files with Azure Files.
 
 # 4. Azure identity, access, and security
 
-content = r"""# Microsoft Entra ID – AZ-104 Study Notes
-
 ## 4.1 What is Microsoft Entra ID?
 
-Microsoft Entra ID (formerly Azure Active Directory / Azure AD) is Microsoft's cloud-based **Identity and Access Management (IAM)** service.
+Microsoft Entra ID (formerly Azure AD) is Microsoft's cloud-based **Identity and Access Management (IAM)** service.
 
 It helps organizations manage:
 - Users and groups.
