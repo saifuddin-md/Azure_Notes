@@ -1069,92 +1069,349 @@ Synchronizes on-premises Windows Server files with Azure Files.
 
 # 4. Azure identity, access, and security
 
-## 4.1 Microsoft Entra ID
+content = r"""# Microsoft Entra ID – AZ-104 Study Notes
 
-Microsoft Entra ID (formerly Azure Active Directory) is Microsoft's
-cloud identity and access management service.
+## 4.1 What is Microsoft Entra ID?
 
-It helps manage: - Users and groups - Application identities -
-Authentication - Single sign-on - Conditional Access - Identity
-protection capabilities
+Microsoft Entra ID (formerly Azure Active Directory / Azure AD) is Microsoft's cloud-based **Identity and Access Management (IAM)** service.
 
-It is not simply a traditional Windows Server Active Directory domain
-controller hosted in the cloud.
+It helps organizations manage:
+- Users and groups.
+- Authentication and authorization.
+- Application access.
+- Multi-Factor Authentication (MFA).
+- Identity security and access policies.
 
-## 4.2 Microsoft Entra Domain Services
+**Example:** When an employee logs in to the Azure Portal, Microsoft Entra ID verifies their identity and manages their access.
 
-Provides managed domain services such as domain join, Group Policy,
-LDAP, and Kerberos/NTLM authentication for compatible workloads, without
-requiring you to deploy and manage domain controllers yourself.
+**AWS equivalent:** AWS IAM (conceptually similar).
 
-## 4.3 Authentication concepts
+## 4.2 What is a Tenant?
 
--   **Authentication:** Proves who a user or workload is.
--   **Authorization:** Determines what that identity is allowed to do.
--   **Single sign-on (SSO):** Sign in once and access multiple
-    applications without repeatedly entering credentials.
--   **Multifactor authentication (MFA):** Requires more than one
-    verification factor.
--   **Passwordless authentication:** Uses methods such as passkeys,
-    security keys, or biometrics rather than a conventional password.
--   **External identities:** Enables people outside your organization to
-    access resources under controlled identity arrangements.
+A **Tenant** is a dedicated instance of Microsoft Entra ID created for an organization.
 
-## 4.4 Conditional Access
+It acts as an identity boundary where an organization manages its users, groups, applications and security policies.
 
-Microsoft Entra Conditional Access evaluates signals---such as user,
-location, device, and risk---and applies access policies.
+**Example:** ABC Technologies creates a Microsoft Entra ID tenant to manage its employees and applications.
 
-**Example:** Require MFA when an employee signs in from an unfamiliar
-location.
+Each tenant has:
+- Unique Tenant ID (GUID).
+- Tenant name.
+- Default domain (for example, `company.onmicrosoft.com`).
+- Users and groups.
+- Applications and service principals.
+- Identity and security policies.
 
-Conditional Access is commonly described as an identity-based policy
-engine.
+## 4.3 Tenant vs Azure Subscription
 
-## 4.5 Azure role-based access control (Azure RBAC)
+| Feature | Entra ID Tenant | Azure Subscription |
+|---|---|---|
+| Purpose | Identity management | Resource and billing management |
+| Contains | Users, groups, applications | VMs, Storage, VNet, etc. |
+| Manages | Authentication and identities | Azure resource deployment |
+| Identifier | Tenant ID | Subscription ID |
+| Example | Company employee accounts | Company's Azure infrastructure |
 
-Azure RBAC controls who can perform which actions on Azure resources and
-at what scope.
+**Important points:**
+- One tenant can be associated with multiple Azure subscriptions.
+- A subscription is associated with one Entra ID tenant at a time.
+- A subscription uses its associated tenant for identity and access management.
 
-Key concepts: - **Security principal:** User, group, service principal,
-or managed identity receiving access. - **Role definition:** Collection
-of allowed actions. - **Scope:** Where the access applies (management
-group, subscription, resource group, or resource). - **Role
-assignment:** Associates a principal with a role at a scope.
+**Remember:**
+- Tenant = Identity boundary.
+- Subscription = Resource and billing boundary.
 
-Common built-in roles: - **Owner:** Full access, including the ability
-to assign roles. - **Contributor:** Create and manage resources, but
-cannot grant access to others. - **Reader:** View resources without
-making changes. - **User Access Administrator:** Manage user access to
-Azure resources.
+## 4.4 Microsoft Entra ID vs Active Directory (AD DS)
 
-**Least privilege:** Give identities only the permissions they need.
+| Feature | Microsoft Entra ID | Windows AD DS |
+|---|---|---|
+| Type | Cloud-based identity service | Traditional directory service |
+| Authentication | Modern authentication | Kerberos, NTLM |
+| Protocols | OAuth 2.0, OpenID Connect, SAML | LDAP, Kerberos |
+| Management | Cloud-based | Domain Controller |
+| Main purpose | Cloud identity management | Windows domain management |
 
-## 4.6 Zero Trust
+**Exam point:** Microsoft Entra ID is not simply a cloud version of Windows Server Active Directory.
 
-Zero Trust is a security approach based on: 1. Verify explicitly. 2. Use
-least-privilege access. 3. Assume breach.
+## 4.5 Microsoft Entra ID Users
 
-Do not automatically trust a user or device just because it is inside a
-corporate network.
+A user account represents an individual who needs access to organizational resources.
 
-## 4.7 Defense in depth
+| User Type | Description |
+|---|---|
+| Member | Internal organization user |
+| Guest | External user invited to collaborate |
 
-Uses multiple security layers so that if one control fails, other
-controls can still help protect the environment.
+**Examples:**
+- Company employee → Member.
+- External consultant → Guest.
 
-Typical layers include: - Physical security - Identity and access -
-Perimeter/network - Compute - Application - Data
+Guest users are commonly used for external collaboration through Microsoft Entra B2B.
 
-## 4.8 Microsoft Defender for Cloud
+## 4.6 Microsoft Entra ID Groups
 
-A cloud security posture management and workload protection service that
-helps assess security posture, identify recommendations, and protect
-supported workloads across cloud environments.
+Groups help administrators manage multiple users together instead of assigning permissions individually.
 
-It can help identify misconfigurations and security risks. It does not
-replace good identity, network, patching, or application security
-practices.
+### Group types
+
+| Group Type | Description |
+|---|---|
+| Security Group | Used to assign access and permissions |
+| Microsoft 365 Group | Used for collaboration with Teams, Outlook and SharePoint |
+
+### Membership types
+
+| Type | Description |
+|---|---|
+| Assigned | Administrator manually adds members |
+| Dynamic User | Membership based on user attributes |
+| Dynamic Device | Membership based on device attributes |
+
+**Example:** Create a `DevOps-Team` security group and assign Contributor permissions to the group.
+
+## 4.7 Authentication Methods
+
+Authentication verifies the identity of a user.
+
+Common methods:
+- **Password:** Traditional username and password.
+- **MFA:** Requires multiple verification methods.
+- **Microsoft Authenticator:** Mobile-based verification.
+- **FIDO2 Security Key:** Hardware-based passwordless authentication.
+- **Passwordless:** Sign-in without a traditional password.
+
+### Multi-Factor Authentication (MFA)
+
+MFA requires users to provide multiple verification factors.
+
+Examples:
+- Something you know – Password.
+- Something you have – Mobile phone or security key.
+- Something you are – Fingerprint or face recognition.
+
+**Example:** A user enters a password and approves a sign-in request through Microsoft Authenticator.
+
+## 4.8 Conditional Access
+
+Conditional Access controls access based on specific conditions.
+
+**Basic idea:** If specified conditions are met, apply the configured access controls.
+
+### Common conditions
+- User or group.
+- Location.
+- Device platform.
+- Device compliance.
+- Application.
+- Sign-in risk.
+
+### Common access controls
+- Require MFA.
+- Block access.
+- Require a compliant device.
+- Require an approved client application.
+
+**Example:** An employee signing in from an unfamiliar location may be required to complete MFA.
+
+**Exam point:** Conditional Access is an important part of Microsoft's Zero Trust security approach.
+
+## 4.9 Azure Role-Based Access Control (Azure RBAC)
+
+Azure RBAC controls what users can do with Azure resources.
+
+### Three important components
+
+1. **Security Principal:** Who receives permission?
+2. **Role Definition:** What permissions are granted?
+3. **Scope:** Where do permissions apply?
+
+### Common built-in roles
+
+| Role | Permissions |
+|---|---|
+| Owner | Full access, including role assignment |
+| Contributor | Create and manage resources, but cannot assign roles |
+| Reader | View resources only |
+| User Access Administrator | Manage user access to Azure resources |
+| Storage Blob Data Reader | Read blob data |
+| Storage Blob Data Contributor | Read, write and delete blob data |
+
+### RBAC scopes
+
+Azure RBAC can be assigned at four levels:
+
+1. Management Group
+2. Subscription
+3. Resource Group
+4. Individual Resource
+
+**Important:** Permissions assigned at a higher scope are inherited by lower scopes.
+
+**Example:** If a user gets the Reader role at Resource Group level, they can view the resources inside that Resource Group.
+
+## 4.10 Azure RBAC vs Microsoft Entra Roles
+
+These are different concepts.
+
+| Azure RBAC | Entra Roles |
+|---|---|
+| Controls Azure resource access | Controls identity and tenant administration |
+| Manages Azure resources | Manages users, groups and tenant settings |
+| Example: Contributor | Example: Global Administrator |
+| Scope: Azure resources | Scope: Tenant or supported administrative units |
+
+**Examples:**
+- **Contributor:** Manage Azure resources, but cannot assign Azure RBAC roles.
+- **Global Administrator:** Broad administrative control over the Entra tenant.
+- **User Administrator:** Manage users and groups within the role's permissions.
+
+**Exam point:** Global Administrator is not automatically the same as Azure Subscription Owner.
+
+## 4.11 Managed Identities
+
+Managed Identity provides an Azure resource with an identity in Microsoft Entra ID.
+
+It allows Azure services to authenticate to other services without storing usernames, passwords or application secrets in code.
+
+### Types of Managed Identities
+
+| Type | Description |
+|---|---|
+| System-assigned | Created and tied to one Azure resource |
+| User-assigned | Created independently and can be assigned to multiple resources |
+
+### Example: VM accessing Azure Key Vault
+
+Without Managed Identity:
+- Store credentials or secrets.
+- Maintain and rotate credentials.
+- Risk exposing credentials in code or configuration.
+
+With Managed Identity:
+1. Enable Managed Identity on the VM.
+2. Assign the required Key Vault permissions.
+3. The VM authenticates using its identity.
+
+**Important exam points:**
+- System-assigned identity is deleted when its associated resource is deleted.
+- User-assigned identity has an independent lifecycle.
+- Managed Identity uses Microsoft Entra ID for authentication.
+- Authentication alone does not grant access; the identity must also be assigned the required permissions.
+
+## 4.12 App Registrations and Service Principals
+
+These concepts are used when applications need to authenticate with Microsoft Entra ID.
+
+| Term | Description |
+|---|---|
+| App Registration | Registers an application's definition in Entra ID |
+| Service Principal | The application's identity in a tenant |
+| Client Secret | A credential used by an application |
+| Certificate | Another credential used for application authentication |
+
+**Example:** An application needs to access Microsoft Graph or Azure resources.
+
+1. Register the application in Entra ID.
+2. A service principal represents the application in the tenant.
+3. Configure the required permissions and grant consent where needed.
+4. Authenticate using an appropriate credential, such as a certificate or client secret, where applicable.
+
+**Remember:**
+- App Registration = Application definition.
+- Service Principal = Application identity in a tenant.
+
+## 4.13 Self-Service Password Reset (SSPR)
+
+SSPR allows users to reset their own passwords without contacting an IT administrator.
+
+### Example
+1. Employee forgets their password.
+2. Selects **Forgot Password**.
+3. Verifies identity using registered authentication methods.
+4. Resets the password.
+
+**Benefits:**
+- Reduces IT support workload.
+- Allows users to recover accounts independently.
+- Improves productivity.
+
+## 4.14 External Users – Microsoft Entra B2B
+
+Microsoft Entra B2B allows organizations to invite external users such as partners, vendors and consultants.
+
+**Example:** A company invites an external DevOps consultant as a Guest user to access permitted resources.
+
+1. Guest receives an invitation.
+2. Guest accepts the invitation.
+3. Guest uses their identity to access authorized resources.
+
+## 4.15 Important AZ-104 Exam Revision Table
+
+| Concept | Remember |
+|---|---|
+| Microsoft Entra ID | Cloud identity and access management |
+| Tenant | Identity boundary |
+| Tenant ID | Unique tenant identifier |
+| Subscription | Resource and billing boundary |
+| Member User | Internal organization user |
+| Guest User | External user |
+| Security Group | Manage access for multiple users |
+| Dynamic Group | Automatically manages membership |
+| MFA | Multiple authentication factors |
+| Conditional Access | Access based on conditions |
+| Azure RBAC | Azure resource permissions |
+| Owner | Full access + role assignment |
+| Contributor | Manage resources, cannot assign roles |
+| Reader | Read-only access |
+| SSPR | Users reset their own passwords |
+| Managed Identity | Azure resource identity without stored credentials |
+| App Registration | Application definition |
+| Service Principal | Application identity in a tenant |
+
+## 4.16 Important AZ-104 Exam Scenarios
+
+| Question | Answer |
+|---|---|
+| Allow a developer to manage VMs but not assign permissions? | Contributor |
+| Allow a VM to access Key Vault without stored credentials? | Managed Identity |
+| Give five developers access to a Resource Group? | Security Group + Azure RBAC |
+| Invite an external consultant? | Guest User |
+| Require MFA from unfamiliar locations? | Conditional Access |
+| Allow users to reset forgotten passwords? | SSPR |
+| Assign one identity to multiple Azure VMs? | User-assigned Managed Identity |
+| Manage Entra users and groups? | User Administrator role |
+| Manage almost all aspects of an Entra tenant? | Global Administrator |
+
+## 4.17 AZ-104 Study Priority
+
+### High Priority
+- Create and manage users.
+- Create and manage groups.
+- Member vs Guest users.
+- Understand tenants and subscriptions.
+- Assign Azure RBAC roles.
+- Understand RBAC scopes and inheritance.
+- Understand built-in Azure roles.
+
+### Additional Concepts
+- MFA and Conditional Access.
+- Managed Identities.
+- App Registrations and Service Principals.
+- Entra Roles vs Azure RBAC.
+- SSPR and external collaboration.
+
+## Official Microsoft Resources
+
+- [AZ-104 Exam Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
+- [Microsoft Entra ID Documentation](https://learn.microsoft.com/en-us/entra/identity/)
+
+**Study Tip:** Practise creating users, groups, assigning RBAC roles and enabling Managed Identity in the Azure Portal. These practical exercises are useful for understanding AZ-104 scenario-based questions.
+"""
+path = "/mnt/data/Microsoft_Entra_ID_AZ-104_Study_Notes_README.md"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(content)
+print(path)
+
 
 ------------------------------------------------------------------------
 
