@@ -35,26 +35,7 @@
 - Allows Azure resources to communicate with each other.
 - Supports communication between Azure resources, the internet and on-premises networks.
 - Azure VMs connect to a VNet through Network Interfaces (NICs).
-
-### Example Architecture
-
-```text
-VNet: 10.0.0.0/16
-
-    |
-    |-- Web Subnet: 10.0.1.0/24
-    |      |
-    |      |-- Web VM
-    |
-    |-- App Subnet: 10.0.2.0/24
-    |      |
-    |      |-- App VM
-    |
-    |-- DB Subnet: 10.0.3.0/24
-           |
-           |-- Database VM
-```
-
+- 
 **AWS Equivalent:** VPC
 
 ---
@@ -65,15 +46,6 @@ VNet: 10.0.0.0/16
 - Each subnet has its own IP address range (CIDR).
 - Resources are deployed into subnets.
 - NSGs can be associated with subnets or NICs.
-
-### Example
-
-| Resource | CIDR |
-|---|---|
-| VNet | 10.0.0.0/16 |
-| Subnet 1 | 10.0.1.0/24 |
-| Subnet 2 | 10.0.2.0/24 |
-| Subnet 3 | 10.0.3.0/24 |
 
 **Important:**
 - Azure reserves 5 IP addresses in every subnet.
@@ -448,62 +420,6 @@ Azure Network Watcher helps monitor, diagnose and troubleshoot network connectiv
 
 ---
 
-## 17. AWS vs Azure Networking
-
-| AWS | Azure |
-|---|---|
-| VPC | VNet |
-| Subnet | Subnet |
-| Security Group | NSG (similar, not identical) |
-| Security Group-based grouping | Application Security Group |
-| VPC Peering | VNet Peering |
-| Route Table | Route Table |
-| Internet Gateway | Internet connectivity through Azure networking |
-| NAT Gateway | NAT Gateway |
-| AWS Bastion Host / SSM | Azure Bastion |
-| VPC Endpoint | Service Endpoint / Private Endpoint |
-| Route 53 | Azure DNS |
-| Application Load Balancer | Application Gateway |
-| Network Load Balancer | Azure Load Balancer |
-| AWS Network Firewall | Azure Firewall |
-| Site-to-Site VPN | VPN Gateway |
-| Direct Connect | ExpressRoute |
-| VPC Flow Logs | NSG Flow Logs / Virtual Network flow logs |
-
----
-
-## 18. AZ-104 Quick Revision
-
-| Question | Answer |
-|---|---|
-| What is VNet? | Private network in Azure |
-| What divides a VNet? | Subnets |
-| How many IPs does Azure reserve per subnet? | 5 |
-| What controls inbound/outbound traffic? | NSG |
-| What groups VMs by application role? | ASG |
-| What connects two VNets privately? | VNet Peering |
-| Is VNet Peering transitive? | No, not by default |
-| What controls custom network routes? | UDR |
-| How to access private VMs securely? | Azure Bastion |
-| Which service provides private IP to PaaS? | Private Endpoint |
-| Which service allows subnet-based PaaS access? | Service Endpoint |
-| Which service manages DNS? | Azure DNS |
-| Which service works at Layer 4? | Azure Load Balancer |
-| Which service works at Layer 7? | Application Gateway |
-| Which service provides centralized network security? | Azure Firewall |
-| Which service monitors network connectivity? | Network Watcher |
-| Which service provides dedicated connectivity? | ExpressRoute |
-
----
-
-## Official Microsoft Resources
-
-1. [AZ-104 Official Exam Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)
-2. [Configure and Manage Virtual Networks](https://learn.microsoft.com/en-us/training/paths/implement-manage-virtual-networking/)
-3. [Microsoft Azure Administrator Certification](https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/)
-
----
-
 ## Recommended Study Order
 
 1. VNet and Subnets
@@ -521,7 +437,7 @@ Azure Network Watcher helps monitor, diagnose and troubleshoot network connectiv
 **Exam Tip:** Focus especially on NSG, VNet Peering, UDR, Service Endpoints vs Private Endpoints, Load Balancer vs Application Gateway, and Network Watcher troubleshooting.
 
 
-
+---
 
 # AWS vs Azure Networking – Quick Cheat Sheet (AZ-104)
 
